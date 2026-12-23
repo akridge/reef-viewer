@@ -357,7 +357,8 @@ async function open(e, how = '') { // how: 'push' adds a step to the browser's b
   if (!d.mesh) try {
     const mb = S.splat.bytes / 1e6, blob = await bytes(base, S.splat, got => { if (mine === turn) { $('load-p').value = got / S.splat.bytes; busy(`Loading the reef, ${(got / 1e6).toFixed(0)} of ${mb.toFixed(0)} MB`); } }, signal);
     if (mine !== turn) return; $('load-p').removeAttribute('value'); busy('Sharpening');
-    const mesh = new SplatMesh({ fileBytes: new Uint8Array(await blob.arrayBuffer()), fileName: S.splat.file, lod: S.splat.count > 8e5 && !params.has('nolod') }); await mesh.initialized; d.mesh = mesh;
+    // extSplats: 32-bit positions. The default 16-bit ones round to 8 mm beyond 8 m, which shows as stripes up close
+    const mesh = new SplatMesh({ fileBytes: new Uint8Array(await blob.arrayBuffer()), fileName: S.splat.file, extSplats: true, lod: S.splat.count > 8e5 && !params.has('nolod') }); await mesh.initialized; d.mesh = mesh;
     if (mine === turn) { mesh.opacity = 0; fade = performance.now(); }
   } catch (x) { if (signal.aborted) return; console.error(x); if (mine === turn) { busy(''); say('The 3D model could not be loaded. The map and photos still work.'); } return; }
   if (mine !== turn) return;
