@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coral reef linked viewer</title>
+<meta name="claude:search" content="A linked coral reef viewer: a 3D Gaussian splat model of a survey plot, the photos it was built from, and the orthomosaic map of the same plot. Click any spot in one view and the other two show that spot. White background, three panes, blue marker. Also known as a photogrammetry viewer, SfM image inspector or ortho viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/postprocessing/Pass.js":"./lib/addons/postprocessing/Pass.js","orbit":"./lib/addons/OrbitControls.js","spark":"./lib/spark.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <div id="where">
+    <button id="prev" aria-label="Previous site" title="Previous site"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button id="site" popovertarget="pick" aria-expanded="false" aria-label="Choose a site"><img id="site-i" alt=""><span><b id="title">Coral reef</b><small id="facts"></small></span><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+    <button id="next" aria-label="Next site" title="Next site"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <p id="read" aria-live="polite">Click the reef, the map or a photo. The other two follow.</p>
+  <button id="measure" aria-pressed="false">Measure</button>
+</header>
+<div id="pick" popover aria-label="Survey sites">
+  <label><input id="find" type="search" autocomplete="off" aria-label="Find a site by code, island or date"></label>
+  <div id="cards"></div>
+  <p id="none" hidden>No site matches that.</p>
+  <p id="credit">Photos and orthomosaics are open data from NOAA Fisheries.</p>
+</div>
+<main id="panes">
+  <section class="pane main" data-pane="model" aria-label="3D model">
+    <canvas id="gl" tabindex="0"></canvas>
+    <div class="bar"><h2 id="model-t">3D model</h2><button data-expand="model">Enlarge</button></div>
+    <div class="tools">
+      <button id="v-top">Top</button><button id="v-side">Oblique</button><button id="v-point">Zoom to point</button>
+      <button id="cams" aria-pressed="false">All cameras</button>
+    </div>
+    <div id="look" hidden><span>Model</span><input id="mix" type="range" min="0" max="100" value="0" aria-label="Blend from model to photo"><span>Photo</span><button id="unlook">Back to orbit</button></div>
+    <div id="load" role="status"><b id="load-t">Loading the reef</b><progress id="load-p" max="1"></progress></div>
+  </section>
+  <section class="pane" data-pane="photo" aria-label="Source photo">
+    <canvas id="ph" tabindex="0"></canvas>
+    <div class="bar"><h2 id="ph-t">Source photos</h2><button data-expand="photo">Enlarge</button></div>
+    <div class="tools"><button id="look-b">Look through this photo</button><button id="orig">Load original</button><a id="orig-a" target="_blank" rel="noopener">Open original</a></div>
+    <div id="strip" role="listbox" aria-label="Photos that saw this point"></div>
+  </section>
+  <section class="pane" data-pane="map" aria-label="Orthomosaic">
+    <canvas id="map" tabindex="0"></canvas>
+    <div class="bar"><h2>Orthomosaic COG</h2><button data-expand="map">Enlarge</button></div>
+    <div class="tools"><button id="m-fit">Whole plot</button><button id="m-point">Zoom to point</button><a id="cog-a" target="_blank" rel="noopener">Open COG</a></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
