@@ -204,7 +204,10 @@ function strip() {
 const stripIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { stripIO.unobserve(e.target); e.target.load(); } }), { root: $('strip'), rootMargin: '0px 200px' });
 
 /* ---------- 3D ---------- */
-const gl = $('gl'), renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: params.has('shot') }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .02, 200);
+const gl = $('gl'), renderer = (() => {
+  try { return new THREE.WebGLRenderer({ canvas: gl, antialias: false, preserveDrawingBuffer: params.has('shot') }); }
+  catch (e) { $('load-t').textContent = 'This browser cannot show 3D. Turn on graphics acceleration and reload.'; $('load-p').hidden = true; throw e; }
+})(), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .02, 200);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); scene.background = new THREE.Color('#fff'); camera.up.set(0, 0, 1);
 let dirty = true; const wake = () => { dirty = true; };
 const spark = new SparkRenderer({ renderer, onDirty: wake }); scene.add(spark);
